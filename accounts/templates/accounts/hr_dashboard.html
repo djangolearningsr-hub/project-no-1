@@ -1,0 +1,18 @@
+<h3>HR Dashboard</h3>
+
+<table class="table">
+<tr>
+    <th>Employee</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+{% for r in requests %}
+<tr>
+    <td>{{ r.employee }}</td>
+    <td>{{ r.status }}</td>
+    <td>
+        <a href="{% url 'hr_review' r.id %}" class="btn btn-sm btn-primary">Review</a>
+    </td>
+</tr>
+{% endfor %}
+</table>

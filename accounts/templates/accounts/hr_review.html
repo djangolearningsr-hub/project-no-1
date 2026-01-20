@@ -1,0 +1,14 @@
+<h4>Review ID Card</h4>
+
+<form method="post">
+{% csrf_token %}
+
+<textarea name="comment" class="form-control" placeholder="HR Comments"></textarea>
+
+<select name="status" class="form-control mt-2">
+    <option value="CHANGES_REQUIRED">Changes Required</option>
+    <option value="APPROVED">Approved</option>
+</select>
+
+<button class="btn btn-success mt-2">Submit</button>
+</form>

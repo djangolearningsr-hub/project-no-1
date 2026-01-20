@@ -1,0 +1,29 @@
+{% extends 'accounts/base_employee.html' %}
+{% block content %}
+
+<h4>My Documents</h4>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-success">Upload</button>
+</form>
+
+<hr>
+
+<table class="table">
+    <tr>
+        <th>Type</th>
+        <th>Number</th>
+        <th>Uploaded</th>
+    </tr>
+    {% for doc in documents %}
+    <tr>
+        <td>{{ doc.doc_type }}</td>
+        <td>{{ doc.document_number }}</td>
+        <td>{{ doc.uploaded_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
